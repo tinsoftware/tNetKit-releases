@@ -139,6 +139,15 @@ Nút **Mở kết quả** đưa lần quét đó về thẻ Quét mạng; **Báo
 
 Bấm **LƯU CÀI ĐẶT** để áp dụng. Đổi ngôn ngữ / cỡ chữ: app hỏi mở lại.
 
+**Tự cập nhật** (Cài đặt › Chung › Cập nhật tNetKit):
+
+- **Tự kiểm tra bản mới khi mở app** – cách lần kiểm tra trước ít nhất 6 giờ.
+- **Tự tải & cài bản mới** (Windows / macOS): có bản mới thì tải ở nền, kiểm tra mã SHA-256; lúc không quét, tNetKit đếm ngược
+  10 giây rồi tự mở lại bản mới. Bấm **Để sau** thì bản mới được cài khi bạn thoát app. Tắt tùy chọn này thì chỉ hiện nút
+  **Có bản mới** trên thanh đầu – bấm để xem *Có gì mới* rồi chọn **CẬP NHẬT NGAY** · **Để sau** · **Bỏ qua bản này**.
+- **Kiểm tra cập nhật** kiểm tra ngay; **Dọn dẹp bản cũ** xóa bản cũ / file tạm của các lần cập nhật trước (app cũng tự dọn khi mở).
+- Linux hoặc thư mục app không ghi được: tNetKit chỉ báo có bản mới và mở trang tải.
+
 ## 9. Phạm vi quét & nhật ký
 
 - Mặc định tNetKit **chỉ quét dải nội bộ**: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 127.0.0.0/8.
@@ -149,15 +158,19 @@ Bấm **LƯU CÀI ĐẶT** để áp dụng. Đổi ngôn ngữ / cỡ chữ: ap
 
 ## 10. Báo cáo
 
-**Xuất báo cáo** (thanh quét) có 3 dạng:
+**Xuất báo cáo** (thanh quét) mở hộp thoại có **xem trước**: bên trái chọn định dạng & nội dung, bên phải xem từng trang A4
+đúng như khi in (đổi tuỳ chọn là bản xem trước cập nhật ngay; ô **Vừa khung / 50–150%** để phóng to).
 
-- **Báo cáo HTML** – trang tiếng Việt có tổng quan (số thiết bị, thiết bị mới, cổng rủi ro), bảng thay đổi và bảng thiết bị. Mở bằng
-  trình duyệt, **Ctrl+P** để in hoặc lưu PDF.
-- **CSV** – mở bằng Excel (đúng dấu tiếng Việt).
-- **JSON** – cho phần mềm khác đọc.
-- **Sơ đồ mạng (HTML)** – sơ đồ ở thẻ **Sơ đồ mạng** (mục 17), mở bằng trình duyệt; chưa vẽ sơ đồ thì xuất sơ đồ tự động
-  Internet › router › thiết bị theo loại (báo cáo HTML cũng kèm sơ đồ).
-- **Sao chép tóm tắt cho trợ lý AI** – xem mục 16.
+- **Báo cáo HTML (in / lưu PDF)** – trang có thanh tiêu đề (tiêu đề, **Đơn vị**, **Người lập**, dải quét, thời gian) và các phần
+  chọn được: **Tổng quan** (số thiết bị, thay đổi, thiết bị mở giao thức cũ, phát hiện mức cao), **Thay đổi so với lần trước**,
+  **Danh sách thiết bị** (kèm/bỏ **cột MAC & nhà sản xuất**), **Kiểm tra an toàn** (điểm, xếp loại, phát hiện – chạy ở thẻ An toàn
+  trước), **Sơ đồ mạng** (sơ đồ đã vẽ ở mục 17, chưa vẽ thì tự dựng). Mở bằng trình duyệt, **Ctrl+P** để in hoặc lưu PDF.
+- **Bảng CSV (Excel)** – mở bằng Excel (đúng dấu tiếng Việt).
+- **JSON** – dữ liệu đầy đủ cho phần mềm khác.
+- **Sơ đồ mạng (HTML)** – chỉ có sơ đồ, mở bằng trình duyệt.
+- **Tóm tắt cho trợ lý AI (sao chép)** – không lưu tệp, chép vào bộ nhớ tạm (mục 16).
+
+Đơn vị, người lập và các phần đã chọn được nhớ cho lần sau. Báo cáo tạo từ dòng lệnh (`--html`) và thẻ Lịch sử dùng cùng mẫu.
 
 ## 11. Bản dòng lệnh
 
@@ -224,7 +237,7 @@ Phát hiện mức Cao được gửi như cảnh báo (nếu đã bật kênh g
 
 ## 16. Trợ lý AI, MCP & máy chủ
 
-- **Sao chép tóm tắt cho trợ lý AI** (Xuất báo cáo): chép tóm tắt mạng (thiết bị, cổng rủi ro, thay đổi, phát hiện) dạng văn bản
+- **Tóm tắt cho trợ lý AI** (Xuất báo cáo › định dạng *Tóm tắt cho trợ lý AI*): chép tóm tắt mạng (thiết bị, cổng rủi ro, thay đổi, phát hiện) dạng văn bản
   để dán vào ChatGPT, Claude, Gemini… và hỏi tiếp. Xem lại trước khi gửi nếu có tên máy nội bộ.
 - **MCP** (Cài đặt › Trợ lý AI & máy chủ): tNetKit là máy chủ **MCP** (Model Context Protocol) để trợ lý AI trên máy bạn (Claude
   Desktop, Cursor, VS Code…) tự hỏi tNetKit: kho thiết bị, lần quét gần nhất, so sánh, tra DNS, kiểm tra TLS, kiểm tra an toàn…
@@ -255,6 +268,18 @@ Thẻ **Sơ đồ mạng** vẽ mạng của bạn thành sơ đồ thiết bị
   **Ctrl+Z** hoàn tác (50 bước).
 - **Xuất:** ảnh **PNG** (nét gấp đôi), **SVG**, trang **HTML** (in / lưu PDF), tệp **JSON** (mở và sửa tiếp bằng bản web tNetKit),
   hoặc **Sao chép JSON**. **Nhập JSON** để mở lại sơ đồ đã lưu hoặc sơ đồ vẽ ở bản web.
-- **Sơ đồ mới:** xóa sơ đồ để vẽ lại từ đầu (Ctrl+Z để hoàn tác).
+- **Danh sách sơ đồ** (cột trái): mọi sơ đồ đang vẽ / đã lưu, mới sửa nằm trên, kèm số thiết bị và giờ sửa. Bấm một sơ đồ để
+  mở (sơ đồ đang mở tự lưu trước). Chuột phải: **Đổi tên…**, **Nhân bản**, **Mở thư mục sơ đồ**, **Xóa sơ đồ**.
+  **Nhập JSON** mở tệp thành một sơ đồ mới trong danh sách.
+- **Sơ đồ mới** (nút **Mới** trên danh sách): đặt tên rồi chọn cách bắt đầu – **Sơ đồ trống**, **Từ lần quét gần nhất**, hoặc
+  một trong **10 mẫu phổ biến** xếp theo mức độ:
+  - *Đơn giản:* Gia đình / phòng nhỏ · Văn phòng nhỏ có switch.
+  - *Vừa:* Văn phòng + camera giám sát · Quán cà phê / khách sạn – Wi-Fi khách riêng · Công ty nhiều tầng / phòng ban · Hai đường Internet dự phòng.
+  - *Phức tạp:* Phòng máy chủ ảo hoá + đám mây · Máy chủ công khai (vùng DMZ) · Trụ sở + chi nhánh qua VPN · Mạng doanh nghiệp 3 lớp
+    (core – phân phối – truy cập).
 
-Sơ đồ tự lưu vào `netmap.json` trong thư mục dữ liệu của app – không gửi đi đâu.
+  Mẫu chỉ có thiết bị, dây và ghi chú vai trò, **không có địa chỉ IP** – sửa tên, IP theo mạng của bạn, hoặc bấm **Cập nhật từ
+  lần quét** để ghép thiết bị thật vào.
+
+Mỗi sơ đồ là một tệp JSON trong thư mục `maps` của thư mục dữ liệu app (sơ đồ cũ `netmap.json` tự chuyển thành `maps/main.json`) –
+không gửi đi đâu. Bản web tNetKit cũng có danh sách sơ đồ và cùng bộ mẫu.
