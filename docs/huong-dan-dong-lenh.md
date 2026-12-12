@@ -17,6 +17,7 @@ Scheduler), hoặc ghép vào script. Dữ liệu (kho thiết bị, lịch sử
 | `--subnet <ip/prefix>` | Máy tính subnet |
 | `--wol <MAC> [--bcast ip]` | Gửi gói Wake-on-LAN |
 | `--vendor <MAC>` | Tra nhà sản xuất theo MAC |
+| `--mac-info "<MAC, tiền tố hoặc cả bảng arp -a>"` | Tra MAC chi tiết: các dạng viết, hãng, MAC ngẫu nhiên / máy ảo / multicast, có trong lần quét / Kho thiết bị không (mã thoát 2 khi không thấy MAC nào) |
 | `--history` | Các lần quét đã lưu |
 | `--diff` | So sánh 2 lần quét gần nhất cùng dải |
 | `--inventory` | Kho thiết bị |
@@ -56,6 +57,58 @@ Scheduler), hoặc ghép vào script. Dữ liệu (kho thiết bị, lịch sử
 | `--discover [--wait 3000]` | Nhận diện thiết bị qua mDNS & SSDP/UPnP |
 | `--snmp <máy> [--community public]` | Đọc thông tin hệ thống SNMP v2c (theo phạm vi được phép) |
 | `--audit [--target <dải>]` | Kiểm tra an toàn chỉ đọc trên lần quét gần nhất |
+
+**Máy này & tổng quan mạng** (chỉ đọc, không cần quyền quản trị)
+
+| Lệnh | Việc làm |
+|---|---|
+| `--host-info [--json]` | Thông tin máy này: card mạng (tốc độ, Wi-Fi, driver), DNS, route, hồ sơ mạng, tường lửa, proxy, VPN, chia sẻ |
+| `--doctor [--offline] [--report <file.html>]` | Chẩn đoán mạng từng lớp (card → IP/DHCP → gateway → DNS → Internet → captive portal → IP công cộng); `--offline` chỉ kiểm tra nội bộ; mã thoát 2 khi có bước lỗi |
+| `--connections [--all]` | Kết nối mạng theo chương trình (mặc định chỉ TCP đang kết nối / đang nghe và UDP; `--all` thêm kết nối đang đóng như TIME_WAIT) |
+| `--net-summary [--online] [--json]` | Tổng quan mạng từ lần quét gần nhất: subnet, router (UPnP), DHCP, DNS, NAT / CGNAT, VPN, tường lửa, IPv6, dịch vụ rủi ro + đề xuất; `--online` hỏi thêm IP công cộng |
+
+Máy chủ MCP (`--mcp`) có thêm 4 công cụ chỉ đọc: `host_info`, `diagnose_network`, `connections`, `net_summary`.
+
+**Nhật ký thiết bị (syslog / SNMP trap)**
+
+| Lệnh | Việc làm |
+|---|---|
+| `--logserver [--syslog-port n] [--trap-port n] [--bind ip] [--no-tcp]` | Chạy bộ nhận syslog (UDP + TCP) & SNMP trap (v1 / v2c / v3) theo Cài đặt, in sự kiện ra màn hình; Ctrl+C dừng. Tham số chỉ áp dụng cho lần chạy này |
+| `--logs [n] [--grep <chữ>] [--src <ip>] [--level 0\|1\|2] [--days 7] [--json]` | Đọc nhật ký đã nhận (mới nhất trước, mặc định 50 dòng) |
+| `--send-syslog <máy[:cổng]> [--tcp] [--msg <chữ>]` | Gửi một dòng syslog thử (RFC 5424) – theo phạm vi được phép |
+| `--send-trap <máy[:cổng]> [--community <chuỗi>] [--msg <chữ>]` | Gửi một SNMP trap v2c thử – theo phạm vi được phép |
+
+`--agent` cũng tự chạy bộ nhận khi đã bật trong Cài đặt. Máy chủ MCP có thêm công cụ chỉ đọc `device_logs` (lọc theo chữ, IP nguồn, mức, số ngày).
+
+**Máy trạm (agent kiểm kê)** – hướng dẫn sử dụng mục 20
+
+| Lệnh | Việc làm |
+|---|---|
+| `--inv-collect [--json]` | Xem thông tin agent sẽ gửi từ máy này (không gửi gì) |
+| `--inv-push [--server <máy[:cổng]>] [--token <mã>] [--site <tên>]` | Thu thập và gửi một lần (mặc định đọc GPO › registry › `agent.json`) |
+| `--inv-agent [--now]` | Gửi định kỳ (chạy nền, chu kỳ ±10%, lỗi thì thử lại sau 15 → 120 phút); Ctrl+C dừng |
+| `--inv-service` | Chạy như dịch vụ Windows (do MSI / `install-agent.ps1` cài – không chạy tay) |
+| `--collector [--port 8770] [--bind ip]` | Máy nhận: nhận báo cáo từ agent, in sự kiện; tự tạo mã đăng ký nếu chưa có |
+| `--inv-token [--new]` | Xem / tạo lại mã đăng ký của máy nhận |
+| `--endpoints [--site <tên>] [--json]` | Danh sách máy trạm đã báo cáo |
+| `--endpoint <tên\|id\|ip> [--json]` | Kiểm kê đầy đủ + tình trạng + thay đổi của một máy |
+| `--endpoint-changes [n]` | Thay đổi gần đây của mọi máy (mặc định 50) |
+| `--shares [--site <tên>] [--csv <tệp>] [--tfa [--page perm\|files]]` | Thư mục chia sẻ SMB máy trạm báo về (`\\máy\chia sẻ`); `--csv` cho tFolderAudit (`tFolderAudit-cli --import-sources <tệp>`); `--tfa` mở tFolderAudit quét chung một cây (mã 2 khi chưa có tFolderAudit) |
+| `--inv-kit <thư mục> [--server … --token … --site … --interval …] [--exe <tệp>]` | Tạo bộ triển khai: MSI (wxs + build-msi), PowerShell, mẫu GPO (ADMX / ADML), systemd |
+
+Mã thoát `--inv-push`: 0 đã gửi · 1 lỗi. `--agent` cũng tự chạy máy nhận khi đã bật trong Cài đặt; `--serve` có trang `/endpoints`
+và `/api/endpoints`. Máy chủ MCP có thêm công cụ chỉ đọc `endpoints` (lọc theo tên, chi nhánh; kèm thay đổi).
+
+**Bản quyền Pro** (dùng thử 30 ngày từ lần chạy đầu – Hướng dẫn sử dụng mục 21):
+
+| Lệnh | Việc làm |
+|---|---|
+| `--license` \| `--machine-id` | Tình trạng Pro, tổ chức, hạn, danh sách tính năng PRO, mã máy (mã thoát 2 khi đang khoá) |
+| `--activate <mã \| file.lic>` | Kích hoạt: mã ngắn `TNK-XXXX-XXXX-XXXX-XXXX` (online) hoặc mã dài `TNK1-…` / file `.lic` (không cần mạng) |
+| `--deactivate` | Gỡ mã khỏi máy này (mã online: trả lại một chỗ máy) |
+
+Khi khoá: `--scan --alert` / `--test-alert` không gửi ra ngoài, `--agent --target` bỏ quét định kỳ, `--monitor add` mục thứ 6,
+`--serve --bind <ip mạng>` trả mã thoát 4; máy nhận từ chối máy trạm thứ 11 (HTTP 402).
 
 ## 2. Tùy chọn khi quét
 
@@ -98,5 +151,24 @@ Quét định kỳ mỗi sáng 7:30 (Linux, cron):
 |---|---|
 | 0 | Thành công |
 | 1 | Lỗi khác (không có trả lời, không kiểm tra được bản mới, gửi cảnh báo lỗi, `--monitor check` có mục mất kết nối…) |
-| 2 | Tham số sai / không tìm thấy máy |
+| 2 | Tham số sai / không tìm thấy máy · `--doctor` có bước lỗi |
 | 3 | Bị chặn vì ngoài phạm vi được phép |
+| 4 | Cần tính năng PRO (hết dùng thử, chưa kích hoạt) – xem `--license` |
+
+## 5. Docker / NAS – máy nhận chạy nền
+
+`Dockerfile` + `docker-compose.yml` ở thư mục gốc mã nguồn (cùng cách bản máy chủ tFolderAudit): chạy `tNetKit-cli --agent
+--with-collector --with-logs` = máy nhận kiểm kê máy trạm (TCP 8770) + bộ nhận syslog / SNMP trap + giám sát + cảnh báo, không cần
+mở giao diện. `--with-collector` / `--with-logs` chỉ bật cho lần chạy đó (không đổi Cài đặt); lần đầu tự tạo mã đăng ký.
+
+```
+docker compose up -d                                  # Synology: Container Manager › Project › Create
+docker compose exec tnetkit tnetkit --inv-token       # mã đăng ký cho agent máy trạm (--server <IP NAS>:8770)
+docker compose exec tnetkit tnetkit --endpoints       # máy trạm đã báo cáo
+docker compose exec tnetkit tnetkit --shares --csv /data/chia-se.csv   # chia sẻ cho tFolderAudit
+```
+
+Dữ liệu ở `./data` (cài đặt, mã đăng ký, `endpoints/`, `logs/`, `audit.log`). Cổng: 8770/tcp, syslog 514 → 1514 (UDP / TCP), trap
+162 → 1162 (UDP) – thiết bị gửi tới IP của NAS. Cấu hình cảnh báo (Telegram / email / webhook – PRO): chép `settings.json` từ bản máy
+tính vào `./data` hoặc sửa tay rồi khởi động lại container. Quét dải mạng định kỳ (PRO) cần thấy mạng LAN thật: `network_mode: host`
+và thêm `--target 192.168.1.0/24 --every 60`. Bảng điều khiển web `--serve --bind 0.0.0.0` cho máy khác xem là PRO.
