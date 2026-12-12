@@ -136,6 +136,17 @@ range**:
 
 Press **SAVE SETTINGS** to apply. Changing language or text size asks to restart the app.
 
+**Automatic updates** (Settings › General › tNetKit updates):
+
+- **Check for updates at startup** – at most once every 6 hours.
+- **Download & install updates automatically** (Windows / macOS): a new version is downloaded in the background and verified
+  with SHA-256; when no scan is running, tNetKit counts down 10 seconds and restarts on the new version. **Later** installs it
+  when you quit. With this option off, only the **Update available** button appears in the header – click it to read
+  *What's new* and choose **UPDATE NOW** · **Later** · **Skip this version**.
+- **Check for updates** checks now; **Clean up old versions** removes old versions / temporary files from previous updates (also
+  done automatically on start).
+- Linux or a read-only app folder: tNetKit only tells you about the new version and opens the download page.
+
 ## 9. Scan scope & audit log
 
 - By default tNetKit **only scans private ranges**: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16,
@@ -147,15 +158,21 @@ Press **SAVE SETTINGS** to apply. Changing language or text size asks to restart
 
 ## 10. Reports
 
-**Export report** (scan bar) offers:
+**Export report** (scan bar) opens a dialog with a **preview**: pick the format and contents on the left, see each A4 page on
+the right exactly as it prints (the preview updates as you change options; **Fit to window / 50–150%** to zoom).
 
-- **HTML report** – overview (devices, new devices, risky ports), change table and device table. Open in a browser, **Ctrl+P** to
-  print or save as PDF.
-- **CSV** – opens in Excel.
-- **JSON** – for other software.
-- **Network map (HTML)** – the map from the **Network map** tab (section 17), opens in a browser; if you have not drawn one, an
-  automatic Internet › router › devices-by-type map (the HTML report includes the map too).
-- **Copy summary for AI assistant** – see section 16.
+- **HTML report (print / save PDF)** – a header band (title, **Organization**, **Prepared by**, range, time) and the sections you
+  pick: **Overview** (devices, changes, devices with legacy protocols, high findings), **Changes since previous scan**,
+  **Device list** (with or without **MAC & vendor columns**), **Security check** (score, grade, findings – run it on the
+  Security tab first), **Network map** (your map from section 17, or an automatic one). Open in a browser, **Ctrl+P** to print
+  or save as PDF.
+- **CSV table (Excel)** – opens in Excel.
+- **JSON** – full data for other software.
+- **Network map (HTML)** – the map only, opens in a browser.
+- **Summary for AI assistants (copy)** – no file; copied to the clipboard (section 16).
+
+Organization, author and the chosen sections are remembered. Reports from the command line (`--html`) and the History tab use
+the same layout.
 
 ## 11. Command line
 
@@ -223,7 +240,7 @@ High findings are sent as alerts (when a channel is enabled).
 
 ## 16. AI assistant, MCP & server
 
-- **Copy summary for AI assistant** (Export report): copies a plain-text network summary (devices, risky ports, changes,
+- **Summary for AI assistants** (Export report › format *Summary for AI assistants*): copies a plain-text network summary (devices, risky ports, changes,
   findings) to paste into ChatGPT, Claude, Gemini… and keep asking. Review it first if it contains internal host names.
 - **MCP** (Settings › AI assistant & server): tNetKit is an **MCP** (Model Context Protocol) server so an AI assistant on your
   computer (Claude Desktop, Cursor, VS Code…) can ask tNetKit: inventory, latest scan, diff, DNS lookup, TLS check, security
@@ -254,6 +271,18 @@ to match reality (switches, Wi-Fi, branches, virtual machines…).
   (50 steps).
 - **Export:** **PNG** image (2×), **SVG**, **HTML** page (print / save as PDF), **JSON** file (open and keep editing in the
   tNetKit web version), or **Copy JSON**. **Import JSON** reopens a saved map or one drawn in the web version.
-- **New map:** clears the map to start over (Ctrl+Z to undo).
+- **Map list** (left column): every map you are drawing or have saved, most recently edited first, with device count and time.
+  Click a map to open it (the open map is saved first). Right-click: **Rename…**, **Duplicate**, **Open diagrams folder**,
+  **Delete diagram**. **Import JSON** opens the file as a new map in the list.
+- **New map** (the **New** button above the list): enter a name, then choose how to start – **Blank diagram**, **From the latest scan**,
+  or one of **10 common templates** ordered by complexity:
+  - *Simple:* Home / small room · Small office with a switch.
+  - *Medium:* Office + security cameras · Café / hotel – separate guest Wi-Fi · Multi-floor company / departments · Dual Internet links (failover).
+  - *Complex:* Virtualised server room + cloud · Public servers (DMZ) · Head office + branch over VPN · Three-tier enterprise
+    network (core – distribution – access).
 
-The map is saved automatically to `netmap.json` in the app data folder – it is never sent anywhere.
+  Templates contain only devices, links and role notes, **no IP addresses** – rename devices and set IPs for your network, or
+  press **Update from last scan** to merge your real devices in.
+
+Each map is a JSON file in the `maps` folder of the app data folder (an older `netmap.json` moves to `maps/main.json`
+automatically) – it is never sent anywhere. The tNetKit web version has the same map list and templates.
