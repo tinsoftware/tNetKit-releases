@@ -169,6 +169,12 @@ gần nhất, cùng **tên, nhóm, ghi chú** bạn đặt.
 - **WHOIS · IP công cộng** – tra chủ sở hữu IP / tên miền / số AS (RDAP) và xem IP công cộng của mạng bạn. Cần Internet.
 - **Nhận diện thiết bị** – nghe mDNS & SSDP/UPnP để biết tên, hãng, model (TV, máy in, NAS…); đọc SNMP v2c (tên, mô tả, thời
   gian chạy) khi bạn nhập community của thiết bị mình quản lý.
+- **Tra cứu** – sổ tay hiện trường, dùng được khi không có Internet: **cáp đồng** (Cat5e–Cat8, T568A / T568B, thi công, đo sơ đồ
+  dây), **cáp quang** (OM1–OM5 / OS2, LC / SC / MPO, UPC / APC, ngân sách suy hao), **dải IP đặc biệt** (RFC 1918, CGNAT, APIPA,
+  bảng mạng con, IPv6), **cổng dịch vụ**. Mỗi chủ đề cùng một khung: thẻ bỏ túi → thuật ngữ → thông số → thi công → kiểm tra →
+  lỗi thường gặp → liên quan trong tNetKit → chuẩn tham chiếu. Ô tìm không phân biệt dấu; link trong bài mở thẳng công cụ / thẻ
+  liên quan (VD Máy tính subnet, Máy này › Card mạng); **Mở trong trình duyệt (in)** để in mang ra hiện trường; đổi ngôn ngữ nội
+  dung Tiếng Việt / English ở góc dưới.
 
 ## 7. Lịch sử & so sánh
 
@@ -190,6 +196,13 @@ Nút **Mở kết quả** đưa lần quét đó về thẻ Quét mạng; **Báo
 - **Phạm vi & nhật ký:** xem mục 9.
 - **Cảnh báo & lịch quét:** xem mục 14.
 - **Trợ lý AI & máy chủ:** MCP, cổng bảng điều khiển web, mã truy cập, hỏi tên mDNS (.local) khi quét, SNMP community – xem mục 16.
+- **Ứng dụng liên kết** (tKit Link): app tinsoftware khác trên máy này (tFolderAudit, tVideoAuto) – trạng thái (phiên bản,
+  nơi tìm thấy), **Mở**, **Cài / cài lại…** (Windows / macOS: tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256,
+  giải nén vào thư mục người dùng – không cần quyền quản trị; Linux: mở trang tải), **Chọn đường dẫn…** (khi cài ở chỗ lạ),
+  **Giới thiệu**. tNetKit tự tìm theo thứ tự: đường dẫn bạn chọn → app đã từng mở (mỗi app tinsoftware tự ghi chỗ của mình khi chạy)
+  → thư mục bên cạnh → chỗ cài quen thuộc. Chỉ gọi app kia bằng tham số, không đọc dữ liệu của nhau, không gửi gì ra ngoài.
+  App khác gọi sang tNetKit bằng `tNetKit --page <trang>` – VD tFolderAudit mở `--page shares --for tfa` (thẻ Quét mạng, kết quả
+  gần nhất, mở sẵn các thư mục chia sẻ → chuột phải › Mở bằng tFolderAudit).
 
 Bấm **LƯU CÀI ĐẶT** để áp dụng. Đổi ngôn ngữ / cỡ chữ: app hỏi mở lại.
 
@@ -219,6 +232,9 @@ Bấm **LƯU CÀI ĐẶT** để áp dụng. Đổi ngôn ngữ / cỡ chữ: ap
   chọn được: **Tổng quan** (số thiết bị, thay đổi, thiết bị mở giao thức cũ, phát hiện mức cao), **Thay đổi so với lần trước**,
   **Danh sách thiết bị** (kèm/bỏ **cột MAC & nhà sản xuất**), **Kiểm tra an toàn** (điểm, xếp loại, phát hiện – chạy ở thẻ An toàn
   trước), **Sơ đồ mạng** (sơ đồ đã vẽ ở mục 17, chưa vẽ thì tự dựng). Mở bằng trình duyệt, **Ctrl+P** để in hoặc lưu PDF.
+  **Báo cáo sạch · PRO**: bỏ tên, logo và chân trang *Tạo bởi tNetKit* – thanh tiêu đề chỉ ghi **Đơn vị** của bạn, chân trang
+  ghi thời gian lập, người lập (dùng khi gửi báo cáo cho khách hàng / cấp trên dưới tên đơn vị mình). Áp dụng cho cả
+  *Sơ đồ mạng (HTML)* và **Báo cáo HTML** ở thẻ Lịch sử; dòng lệnh `--html … --clean`.
 - **Bảng CSV (Excel)** – mở bằng Excel (đúng dấu tiếng Việt).
 - **JSON** – dữ liệu đầy đủ cho phần mềm khác.
 - **Sơ đồ mạng (HTML)** – chỉ có sơ đồ, mở bằng trình duyệt.
@@ -316,6 +332,9 @@ Thẻ **Sơ đồ mạng** vẽ mạng của bạn thành sơ đồ thiết bị
   - **Router biên** (ghi chú *ra Internet (NAT)*) là router nội bộ cuối cùng trước địa chỉ công cộng – không nhất thiết là
     gateway của máy bạn. VD máy ở chi nhánh có gateway là router VPN (DrayTek…), Internet đi về trụ sở: sơ đồ vẽ
     *gateway → (VPN) → router trụ sở → Internet*, không vẽ gateway nối thẳng Internet.
+  - **Router chính của mạng** là router mà đường ra Internet thật sự đi qua (hop cuối cùng còn trong mạng đó), không phải
+    gateway ghi trên card mạng. Máy có thêm card VPN được cấp IP cùng dải (gateway là cổng VPN, VD DrayTek) thì cổng VPN đó
+    vẽ là **thiết bị trong mạng con** với ghi chú *Gateway của card mạng khác (VPN / mạng phụ)*, không thay router chính.
   - **Mạng con (subnet):** mỗi mạng trong dải quét là một nút ghi dải CIDR (*Mạng nội bộ* · *Mạng ở xa* · *Mạng qua VPN*), nối
     vào router của mạng đó; thiết bị nối vào nút mạng con của mình.
   - **Dây VPN (nét chấm, xanh lá):** card VPN của máy này (PPP, L2TP, SSTP, OpenVPN, WireGuard, FortiClient, DrayTek Smart VPN…)
@@ -326,6 +345,34 @@ Thẻ **Sơ đồ mạng** vẽ mạng của bạn thành sơ đồ thiết bị
 - **Vẽ lại theo cấu trúc mạng** (nút biểu tượng đường đi cạnh *Cập nhật từ lần quét*): xoá dây giữa các thiết bị quét được rồi nối
   và xếp lại theo đường đi đã dò – dùng khi sơ đồ cũ vẽ sai (VD gateway VPN nối thẳng Internet). Tên, ghi chú, nút / dây bạn tự
   thêm vẫn giữ; **Ctrl+Z** để hoàn tác.
+- **Cấu trúc mạng** (nút biểu tượng mạng trên thanh công cụ): tNetKit **nhận dạng tình huống** theo chuẩn chung từ bằng chứng
+  lúc quét (bảng định tuyến của card, đường ra Internet, đường tới từng mạng, card VPN / card thứ hai) – mỗi tình huống kèm
+  **bằng chứng** và **cách thiết lập**:
+
+  | Tình huống | Nhận ra khi |
+  |---|---|
+  | Một router | đường ra Internet chỉ có 1 router nội bộ (gateway = router biên) |
+  | Nhiều tầng router (NAT kép / router lõi / L3 switch) | có từ 2 router RFC 1918 khác mạng trước IP công cộng |
+  | CGNAT của nhà mạng | có hop 100.64.0.0/10 trên đường ra Internet |
+  | VPN toàn phần / VPN tách luồng | hop đầu ra Internet là cổng card VPN / chỉ một số mạng đi qua card VPN |
+  | Cổng VPN / router phụ trong LAN | đường tới mạng khác đi qua một thiết bị trong LAN không phải router chính (VD DrayTek VPN site-to-site) |
+  | Gateway card không phải router chính | gateway ghi trên card khác hop cuối trong mạng trên đường ra Internet |
+  | Máy nhiều card có gateway | LAN + Wi-Fi, hai đường Internet (Windows chọn theo metric) |
+  | Nhiều mạng con / VLAN · Mạng ở xa qua VPN / WAN | mạng trong dải quét đi qua router · độ trễ nhảy ≥ 8 ms giữa 2 router |
+  | Hop ẩn · Chưa dò được đường | router không trả lời traceroute · không có kết quả dò đường |
+
+  **Thiết lập** (ưu tiên hơn tự nhận, lưu ở `networks.json` trong thư mục dữ liệu):
+  - **Từng mạng** (CIDR): *Tên* (VD Trụ sở), *Loại* – LAN · VLAN / mạng con cùng nơi · Mạng ở xa · Mạng khách · DMZ · Mạng máy chủ ·
+    Mạng quản trị · Chi nhánh qua VPN site-to-site · Mạng qua VPN của máy này · Bỏ qua (không vẽ); *Router* (cổng L3 của mạng – nút
+    mạng con nối vào đây); *Đi qua* (thiết bị trung gian để tới mạng ở xa, VD router VPN trong LAN). Khai báo được cả mạng không dò
+    được đường (mạng chặn traceroute) – sơ đồ vẫn vẽ đúng.
+  - **Vai trò thiết bị** (theo IP – đặt ở đây hoặc khi sửa thiết bị trên sơ đồ, ô *Vai trò*): Router biên · Modem / router nhà mạng
+    (NAT kép) · Router nội bộ · Switch tầng 3 · Tường lửa · Cổng VPN · Không phải router.
+  - Ví dụ chi nhánh có router chính 192.168.1.1 và router DrayTek 192.168.1.254 nối VPN về trụ sở 10.20.0.0/24: đặt 192.168.1.254
+    vai trò *Cổng VPN*, khai báo mạng 10.20.0.0/24 loại *Chi nhánh qua VPN site-to-site*, *Đi qua* = 192.168.1.254 → sơ đồ:
+    Internet → 192.168.1.1 → mạng nội bộ → 192.168.1.254 ⇢ (VPN) → router trụ sở → 10.20.0.0/24.
+  - **LƯU & VẼ LẠI** lưu thiết lập rồi vẽ lại sơ đồ (Ctrl+Z để hoàn tác). Dòng lệnh: `--net-structure [--json]`; trợ lý AI:
+    công cụ MCP `net_structure`.
 - **Cập nhật từ lần quét:** đưa thiết bị của lần quét gần nhất vào sơ đồ. Thiết bị mới được nối vào mạng con của nó (không có
   đường đi thì nối vào router; điện thoại nối qua Wi-Fi) và tự xếp chỗ; thiết bị đã có giữ nguyên vị trí và dây bạn đã nối. Tích **Tự cập nhật khi quét** để mỗi lần quét xong
   (kể cả lịch quét) sơ đồ tự cập nhật. Thiết bị không thấy trong lần quét gần nhất hiện nền hồng, chấm trạng thái xám.
@@ -522,6 +569,7 @@ trạm, giám sát kết nối tới 5 mục, bộ cài agent (MSI / GPO).
 | Máy nhận kiểm kê trên 10 máy trạm | Máy đã có vẫn cập nhật; máy mới bị từ chối (agent báo *cần kích hoạt Pro trên máy nhận*) |
 | Nhiều chi nhánh (chuyển tiếp lên máy nhận trung tâm) | Không chuyển tiếp; báo cáo vẫn lưu ở chi nhánh |
 | Bảng điều khiển web cho máy khác trong mạng (`--serve --bind`) | Chỉ xem trên chính máy này |
+| Báo cáo sạch (không ghi tên, logo tNetKit – mục 10, `--clean`) | Báo cáo vẫn xuất đầy đủ, có tên tNetKit ở đầu và chân trang |
 
 **Kích hoạt:** **Giới thiệu › Kích hoạt Pro** (hoặc Cài đặt › Chung › Bản quyền Pro):
 
