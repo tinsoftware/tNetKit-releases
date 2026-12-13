@@ -66,8 +66,17 @@ Scheduler), hoặc ghép vào script. Dữ liệu (kho thiết bị, lịch sử
 | `--doctor [--offline] [--report <file.html>]` | Chẩn đoán mạng từng lớp (card → IP/DHCP → gateway → DNS → Internet → captive portal → IP công cộng); `--offline` chỉ kiểm tra nội bộ; mã thoát 2 khi có bước lỗi |
 | `--connections [--all]` | Kết nối mạng theo chương trình (mặc định chỉ TCP đang kết nối / đang nghe và UDP; `--all` thêm kết nối đang đóng như TIME_WAIT) |
 | `--net-summary [--online] [--json]` | Tổng quan mạng từ lần quét gần nhất: subnet, router (UPnP), DHCP, DNS, NAT / CGNAT, VPN, tường lửa, IPv6, dịch vụ rủi ro + đề xuất; `--online` hỏi thêm IP công cộng |
+| `--net-structure [--json]` | Cấu trúc mạng từ lần quét gần nhất + thiết lập `networks.json`: tình huống nhận ra (một router, NAT kép, CGNAT, VPN toàn phần / tách luồng, cổng VPN trong LAN, nhiều card, nhiều mạng con, VPN site-to-site, hop ẩn) kèm bằng chứng & cách thiết lập; các mạng (loại, router, đi qua, độ tin cậy) |
 
-Máy chủ MCP (`--mcp`) có thêm 4 công cụ chỉ đọc: `host_info`, `diagnose_network`, `connections`, `net_summary`.
+**Ứng dụng liên kết (tKit Link)** – app tinsoftware khác trên máy này:
+
+| Lệnh | Việc |
+|---|---|
+| `--capabilities` | JSON khả năng tNetKit nhận khi app khác gọi (`page`, `net-structure`, `shares`, `mcp`…); đồng thời ghi chỗ cài của tNetKit cho app khác tìm (Windows `HKCU\Software\tinsoftware\Apps\tNetKit`, Linux / macOS `~/.config/tinsoftware/apps.ini`) |
+| `--find-app <tfa\|tnk\|tva>` | Tìm app tinsoftware: `path=`, `cli=`, `version=`, `caps=`, `source=` (manual · registry · sibling · installed); mã thoát 1 = chưa có, 2 = khoá sai |
+| `tNetKit --page <trang> [--for <app>]` | (bản giao diện) mở thẳng: `scan` · `shares` · `inventory` · `endpoints` · `map` · `monitor` · `logs` · `security` · `host` · `host-shares` · `tools` · `history` · `settings` |
+
+Máy chủ MCP (`--mcp`) có thêm 5 công cụ chỉ đọc: `host_info`, `diagnose_network`, `connections`, `net_summary`, `net_structure`.
 
 **Nhật ký thiết bị (syslog / SNMP trap)**
 
@@ -121,6 +130,7 @@ Khi khoá: `--scan --alert` / `--test-alert` không gửi ra ngoài, `--agent --
 | `--no-trace` | Không dò đường (traceroute) tới Internet & mạng ở xa – lịch sử quét không có khoá `routes`, sơ đồ vẽ kiểu cũ |
 | `--banners` | Đọc banner dịch vụ |
 | `--csv f`, `--json f`, `--html f` | Xuất kết quả |
+| `--clean` | Báo cáo HTML sạch – không ghi tên, logo, chân trang tNetKit; đơn vị / người lập lấy từ Cài đặt (PRO – chưa có Pro thì báo rồi xuất bản có tên tNetKit) |
 | `--no-save` | Không lưu lịch sử / kho thiết bị |
 | `--allow-public` | Cho quét địa chỉ công cộng (chỉ khi đã được phép) |
 | `--lang vi\|en` | Ngôn ngữ đầu ra |
