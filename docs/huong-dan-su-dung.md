@@ -31,7 +31,7 @@ Trang sản phẩm: https://tinsoftware.net/app/tnetkit · Hỗ trợ: tinsoftwa
 12. [Xử lý sự cố](#12-xử-lý-sự-cố)
 13. [Câu hỏi thường gặp](#13-câu-hỏi-thường-gặp)
 14. [Giám sát & cảnh báo](#14-giám-sát--cảnh-báo)
-15. [Kiểm tra an toàn](#15-kiểm-tra-an-toàn)
+15. [Kiểm tra bảo mật](#15-kiểm-tra-an-toàn)
 16. [Trợ lý AI, MCP & máy chủ](#16-trợ-lý-ai-mcp--máy-chủ)
 17. [Sơ đồ mạng](#17-sơ-đồ-mạng)
 18. [Máy này](#18-máy-này)
@@ -46,7 +46,7 @@ Trang sản phẩm: https://tinsoftware.net/app/tnetkit · Hỗ trợ: tinsoftwa
 27. [Wi-Fi đã lưu](#27-wi-fi-đã-lưu)
 28. [Hạn dùng](#28-hạn-dùng)
 29. [Máy in & UPS](#29-máy-in--ups)
-30. [DHCP & điểm phát lạ](#30-dhcp--điểm-phát-lạ)
+30. [DHCP & AP lạ](#30-dhcp--điểm-phát-lạ)
 31. [Lưu lượng](#31-lưu-lượng)
 32. [Đo tốc độ LAN](#32-đo-tốc-độ-lan)
 33. [Sao lưu cấu hình thiết bị](#33-sao-lưu-cấu-hình-thiết-bị)
@@ -65,7 +65,7 @@ Lần đầu mở, ô **Dải quét** đã điền sẵn dải mạng của máy
 - **Thanh đầu** (góc phải): Ngôn ngữ · Cỡ chữ · Hướng dẫn (F1) · Giới thiệu · Cài đặt. Khi có bản mới, nút **Có bản mới** hiện
   ở đầu dãy nút.
 - **Thanh quét:** ô **Dải quét**, ô **Cổng**, nút **QUÉT** (bấm lần nữa để dừng), **Xuất báo cáo**, nút **Card mạng** (mở thẻ **Máy này**, mục 18).
-- **Hàng thẻ:** Quét mạng · Kho thiết bị · Sơ đồ mạng · Giám sát · An toàn · Máy này · Công cụ · Lịch sử · Cài đặt.
+- **Hàng thẻ:** Quét mạng · Kho thiết bị · Sơ đồ mạng · Giám sát · Bảo mật · Máy này · Công cụ · Lịch sử · Cài đặt.
 - **Thanh trạng thái** (dưới cùng): trạng thái, thanh tiến độ khi đang quét.
 
 Phím tắt: **F5** quét · **Esc** dừng · **Ctrl+F** lọc · **F2** đặt tên thiết bị · **F1** hướng dẫn mục đang xem · **Ctrl+,** cài đặt.
@@ -168,8 +168,8 @@ hoặc trợ lý AI.
 
 ## 5. Kho thiết bị
 
-Thẻ có 2 trang (cột trái): **Thiết bị mạng** (mọi thiết bị tìm thấy khi quét – mô tả dưới đây) và **Máy trạm (agent)** – kiểm kê
-máy Windows / Linux do agent gửi về (mục 20).
+Thẻ có 5 trang (cột trái): **Thiết bị mạng** (mọi thiết bị tìm thấy khi quét – mô tả dưới đây) · **Máy trạm (agent)** – kiểm kê
+máy Windows / Linux do agent gửi về (mục 20) · **Switch & cổng** (mục 23) · **Địa chỉ IP** (mục 24) · **Sao lưu cấu hình** (mục 33).
 
 Kho thiết bị ghi nhớ **mọi thiết bị đã từng thấy** (nhận theo MAC; máy khác mạng nhận theo IP): lần đầu thấy, lần cuối thấy, IP
 gần nhất, cùng **tên, nhóm, ghi chú** bạn đặt.
@@ -183,6 +183,9 @@ gần nhất, cùng **tên, nhóm, ghi chú** bạn đặt.
 > 💡 Mẹo kiểm kê: sau lần quét đầu, duyệt hết thiết bị quen. Từ đó mỗi thiết bị **Chưa duyệt** mới xuất hiện là thứ cần kiểm tra.
 
 ## 6. Công cụ
+
+Cột trái chia 3 nhóm: **Chẩn đoán** (Ping · Traceroute / MTR · Tra DNS · Kiểm tra web (HTTP) · SSL/TLS · WHOIS) ·
+**Mạng nội bộ** (Quét cổng · Nhận diện thiết bị · Wake-on-LAN · Đo tốc độ LAN) · **Tính & tra** (Máy tính subnet · Tra MAC · Tra cứu).
 
 - **Ping** – ping liên tục một máy, thống kê mất gói và độ trễ. Máy chặn ping: tự thử bằng cổng TCP.
 - **Quét cổng** – quét một máy với danh sách cổng tùy chọn: `common`, `quick`, `all`, hoặc `22,80,443,8000-8100`. Bật **Đọc
@@ -198,10 +201,10 @@ gần nhất, cùng **tên, nhóm, ghi chú** bạn đặt.
 - **Traceroute / MTR** – đường đi tới một máy qua từng router (chặng), MTR đo mất gói & độ trễ từng chặng qua nhiều vòng.
 - **Tra DNS** – bản ghi A, AAAA, MX, TXT, NS, CNAME, SOA, SRV, CAA (gõ IP để tra tên ngược); chọn máy chủ DNS riêng nếu cần.
 - **SSL/TLS** – chứng chỉ (ai cấp, hết hạn ngày nào, tên miền khớp chưa), phiên bản TLS. Từ thẻ Quét mạng: nhấp phải › Kiểm tra SSL/TLS.
-- **Tiêu đề HTTP** – mã trả lời, chuỗi chuyển hướng, tiêu đề bảo mật còn thiếu (HSTS, CSP, X-Frame-Options…).
+- **Kiểm tra web (HTTP)** – mã trả lời, chuỗi chuyển hướng, tiêu đề bảo mật còn thiếu (HSTS, CSP, X-Frame-Options…).
 - **WHOIS · IP công cộng** – tra chủ sở hữu IP / tên miền / số AS (RDAP) và xem IP công cộng của mạng bạn. Cần Internet.
 - **Nhận diện thiết bị** – nghe mDNS & SSDP/UPnP để biết tên, hãng, model (TV, máy in, NAS…); đọc SNMP v2c (tên, mô tả, thời
-  gian chạy) khi bạn nhập community của thiết bị mình quản lý.
+  gian chạy) khi bạn nhập community của thiết bị mình quản lý (lưu sẵn ở Cài đặt › Quét).
 - **Tra cứu** – sổ tay hiện trường, dùng được khi không có Internet: **cáp đồng** (Cat5e–Cat8, T568A / T568B, thi công, đo sơ đồ
   dây), **cáp quang** (OM1–OM5 / OS2, LC / SC / MPO, UPC / APC, ngân sách suy hao), **dải IP đặc biệt** (RFC 1918, CGNAT, APIPA,
   bảng mạng con, IPv6), **cổng dịch vụ**. Mỗi chủ đề cùng một khung: thẻ bỏ túi → thuật ngữ → thông số → thi công → kiểm tra →
@@ -224,12 +227,13 @@ Nút **Mở kết quả** đưa lần quét đó về thẻ Quét mạng; **Báo
 
 - **Chung:** ngôn ngữ, cỡ chữ, ô giới thiệu app tinsoftware.
 - **Quét:** số luồng (mặc định 64), thời gian chờ (mặc định 700 ms), tra tên DNS, hỏi tên NetBIOS, đọc banner, dò đường
-  (traceroute – vẽ sơ đồ đúng router biên / cổng VPN / mạng con, mục 17), lưu lịch sử.
+  (traceroute – vẽ sơ đồ đúng router biên / cổng VPN / mạng con, mục 17), lưu lịch sử; **Nhận diện thiết bị**: hỏi tên mDNS (.local)
+  khi quét, SNMP community (dùng cho Switch & cổng, Máy in & UPS, Nhận diện – tNetKit không thử đoán community).
   Mạng Wi-Fi yếu nên giảm còn 32 luồng; quét qua VPN / chi nhánh xa nên tăng thời gian chờ lên 1500–3000 ms.
 - **Phạm vi & nhật ký:** xem mục 9.
 - **Cảnh báo & lịch quét:** xem mục 14.
-- **Trợ lý AI & máy chủ:** MCP, cổng bảng điều khiển web, mã truy cập, hỏi tên mDNS (.local) khi quét, SNMP community – xem mục 16.
-- **Ứng dụng liên kết** (tKit Link): app tinsoftware khác trên máy này (tFolderAudit, tVideoAuto) – trạng thái (phiên bản,
+- **Trợ lý AI (MCP):** MCP, thêm vào trợ lý AI trên máy, cổng bảng điều khiển web, mã truy cập – xem mục 16.
+- **Ứng dụng liên kết** (tKit Link): app tinsoftware khác trên máy này (tFolderAudit, tVideoAuto, tCleanKit) – trạng thái (phiên bản,
   nơi tìm thấy), **Mở**, **Cài / cài lại…** (Windows / macOS: tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256,
   giải nén vào thư mục người dùng – không cần quyền quản trị; Linux: mở trang tải), **Chọn đường dẫn…** (khi cài ở chỗ lạ),
   **Giới thiệu**. tNetKit tự tìm theo thứ tự: đường dẫn bạn chọn → app đã từng mở (mỗi app tinsoftware tự ghi chỗ của mình khi chạy)
@@ -265,7 +269,7 @@ Bấm **LƯU CÀI ĐẶT** để áp dụng. Đổi ngôn ngữ / cỡ chữ: ap
 
 - **Báo cáo HTML (in / lưu PDF)** – trang có thanh tiêu đề (tiêu đề, **Đơn vị**, **Người lập**, dải quét, thời gian) và các phần
   chọn được: **Tổng quan** (số thiết bị, thay đổi, thiết bị mở giao thức cũ, phát hiện mức cao), **Thay đổi so với lần trước**,
-  **Danh sách thiết bị** (kèm/bỏ **cột MAC & nhà sản xuất**), **Kiểm tra an toàn** (điểm, xếp loại, phát hiện – chạy ở thẻ An toàn
+  **Danh sách thiết bị** (kèm/bỏ **cột MAC & nhà sản xuất**), **Kiểm tra bảo mật** (điểm, xếp loại, phát hiện – chạy ở thẻ Bảo mật
   trước), **Sơ đồ mạng** (sơ đồ đã vẽ ở mục 17, chưa vẽ thì tự dựng). Mở bằng trình duyệt, **Ctrl+P** để in hoặc lưu PDF.
   **Báo cáo sạch · PRO**: bỏ tên, logo và chân trang *Tạo bởi tNetKit* – thanh tiêu đề chỉ ghi **Đơn vị** của bạn, chân trang
   ghi thời gian lập, người lập (dùng khi gửi báo cáo cho khách hàng / cấp trên dưới tên đơn vị mình). Áp dụng cho cả
@@ -306,9 +310,10 @@ nên làm ngoài giờ.
 
 ## 14. Giám sát & cảnh báo
 
-**Thẻ Giám sát** có 2 trang: **Giám sát kết nối** (dưới đây) và **Nhật ký thiết bị** – nhận syslog / SNMP trap (mục 19).
+**Thẻ Giám sát** có 6 trang: **Uptime** (dưới đây) · **Nhật ký thiết bị** – nhận syslog / SNMP trap (mục 19) · **Đường truyền**
+(mục 22) · **Hạn dùng** (mục 28) · **Lưu lượng** (mục 31) · **Máy in & UPS** (mục 29).
 
-**Giám sát kết nối** theo dõi liên tục những máy quan trọng (router, máy chủ, camera, trang web nội bộ):
+**Uptime** theo dõi liên tục những máy quan trọng (router, máy chủ, camera, trang web nội bộ):
 
 - Gõ **mục tiêu**: `192.168.1.1` (ping) · `192.168.1.10:3389` (cổng TCP) · `https://intranet.congty.local` (trang web), đặt tên
   và chu kỳ kiểm tra (giây) rồi bấm **Thêm**. Từ thẻ Quét mạng: nhấp phải thiết bị › **Thêm vào giám sát**.
@@ -328,9 +333,9 @@ khi không đăng nhập máy: dùng bản dòng lệnh `--agent` (mục 16).
 
 Mật khẩu email, mã bot Telegram được mã hóa trong `settings.json` (Windows: DPAPI theo tài khoản máy tính).
 
-## 15. Kiểm tra an toàn
+## 15. Kiểm tra bảo mật
 
-**Thẻ An toàn** rà kết quả quét gần nhất để tìm cấu hình rủi ro – **chỉ đọc**: không đăng nhập, không thử mật khẩu, không khai
+**Thẻ Bảo mật** rà kết quả quét gần nhất để tìm cấu hình rủi ro – **chỉ đọc**: không đăng nhập, không thử mật khẩu, không khai
 thác lỗ hổng, không thay đổi gì trên thiết bị.
 
 - Bấm **KIỂM TRA AN TOÀN**. Mỗi phát hiện có mức (*Cao / Trung bình / Thấp / Thông tin*), giải thích và **cách khắc phục**;
@@ -339,7 +344,7 @@ thác lỗ hổng, không thay đổi gì trên thiết bị.
   mạng, chứng chỉ SSL/TLS hết hạn / tự ký / phiên bản TLS cũ, phần mềm có thể cũ theo banner (*nghi ngờ – cần kiểm tra bản vá*).
 - **Thăm dò xác nhận** (tùy chọn): gửi thêm gói vô hại để xác nhận – SMB1, VNC không mật khẩu, Redis / Docker / Elasticsearch /
   Memcached mở không xác thực, UPnP. Phát hiện đã xác nhận ghi *Đã xác nhận*, còn lại là *Nghi ngờ*.
-- **Báo cáo HTML** xuất danh sách phát hiện để gửi bộ phận IT. Báo cáo quét (mục 10) cũng kèm phần kiểm tra an toàn.
+- **Báo cáo HTML** xuất danh sách phát hiện để gửi bộ phận IT. Báo cáo quét (mục 10) cũng kèm phần kiểm tra bảo mật.
 
 Phát hiện mức Cao được gửi như cảnh báo (nếu đã bật kênh gửi).
 
@@ -347,8 +352,8 @@ Phát hiện mức Cao được gửi như cảnh báo (nếu đã bật kênh g
 
 - **Tóm tắt cho trợ lý AI** (Xuất báo cáo › định dạng *Tóm tắt cho trợ lý AI*): chép tóm tắt mạng (thiết bị, cổng rủi ro, thay đổi, phát hiện) dạng văn bản
   để dán vào ChatGPT, Claude, Gemini… và hỏi tiếp. Xem lại trước khi gửi nếu có tên máy nội bộ.
-- **MCP** (Cài đặt › Trợ lý AI & máy chủ): tNetKit là máy chủ **MCP** (Model Context Protocol) để trợ lý AI trên máy bạn (Claude
-  Desktop, Cursor, VS Code…) tự hỏi tNetKit: kho thiết bị, lần quét gần nhất, so sánh, tra DNS, kiểm tra TLS, kiểm tra an toàn…
+- **MCP** (Cài đặt › Trợ lý AI (MCP)): tNetKit là máy chủ **MCP** (Model Context Protocol) để trợ lý AI trên máy bạn (Claude
+  Desktop, Cursor, VS Code…) tự hỏi tNetKit: kho thiết bị, lần quét gần nhất, so sánh, tra DNS, kiểm tra TLS, kiểm tra bảo mật…
   Công cụ quét chỉ bật khi tích **Cho trợ lý AI quét mạng**, và vẫn theo phạm vi được phép (mục 9), ghi nhật ký. tNetKit không tự
   gửi dữ liệu cho dịch vụ AI nào.
 - **Thêm vào mọi trợ lý AI có trên máy** (nút chính, cùng trang): tNetKit tự ghi máy chủ `tnetkit` vào đúng tệp cấu hình của
@@ -361,7 +366,7 @@ Phát hiện mức Cao được gửi như cảnh báo (nếu đã bật kênh g
   *"Mạng của tôi có thiết bị lạ nào không?"*. Muốn tự sửa tay: mục *Hoặc tự sửa tay* có cấu hình mẫu (**Sao chép cấu hình**)
   và lệnh cho Claude Code. Dòng lệnh: `--mcp-clients`, `--mcp-install <tên|all>`, `--mcp-uninstall <tên|all>`.
 - **Bảng điều khiển web** (chỉ xem): `tNetKit-cli --serve` mở trang tại `http://127.0.0.1:8765` – giám sát, cảnh báo gần đây,
-  lần quét gần nhất, sơ đồ mạng. Mở cho máy khác (`--bind 0.0.0.0`) thì bắt buộc **mã truy cập** (Cài đặt › Trợ lý AI & máy chủ ›
+  lần quét gần nhất, sơ đồ mạng. Mở cho máy khác (`--bind 0.0.0.0`) thì bắt buộc **mã truy cập** (Cài đặt › Trợ lý AI (MCP) ›
   Tạo mã mới; mở `…/?token=<mã>` một lần).
 - **Chạy nền trên máy chủ:** `tNetKit-cli --agent --target 192.168.1.0/24 --every 60` = lịch quét + giám sát + gửi cảnh báo,
   chạy như dịch vụ (Task Scheduler / systemd). Thêm `--serve` để có bảng điều khiển. Xem [huong-dan-dong-lenh.md](huong-dan-dong-lenh.md).
@@ -454,7 +459,8 @@ không gửi đi đâu. Bản web tNetKit cũng có danh sách sơ đồ và cù
 ## 18. Máy này
 
 Thẻ **Máy này** gom các việc trên chính máy tính đang chạy tNetKit, chia 5 trang (cột trái): **Tổng quan & chẩn đoán** ·
-**Card mạng** (thanh ngang: *Thông tin* · *Cấu hình IP* · *Driver*) · **Wi-Fi** (*Xung quanh* · *Đã lưu*) · **Kết nối** · **Chia sẻ**.
+**Card mạng** (thanh ngang: *Thông tin* · *Cấu hình IP* · *Driver*) · **Wi-Fi** (*Xung quanh* · *Đã lưu*) · **Hoạt động mạng**
+(*Ứng dụng* · *Kết nối* · *Cổng đang nghe* · *Mức dùng dữ liệu*) · **Chia sẻ**.
 Nút **Card mạng** trên thanh quét mở trang Card mạng. Mọi thao tác **đọc** không cần quyền quản trị; thao tác **thay đổi** cấu hình
 đều hỏi lại, hiện đúng lệnh sẽ chạy, rồi mới xin quyền (Windows: UAC; Linux: pkexec) – từng lần. Mỗi thao tác ghi `audit.log`.
 
@@ -475,10 +481,34 @@ Wi-Fi, đặt IP / DNS, mở cổng tường lửa… chạy thẳng, không h�
   DNS tự động hoặc chọn sẵn (Cloudflare, Google, Quad9, AdGuard…). Ô **Tự hoàn tác sau 60 giây** (khuyên dùng): áp dụng xong
   bạn kiểm tra mạng rồi bấm **GIỮ THAY ĐỔI**; mất mạng hoặc không bấm thì cấu hình cũ tự quay lại (kiểu *commit confirmed* của
   thiết bị mạng).
-- **Kết nối** – chương trình nào đang kết nối đi đâu: sơ đồ dải (7 chương trình → 7 đích nhiều nhất, còn lại gộp *Khác*) và
-  bảng kết nối (giao thức, địa chỉ, trạng thái, tiến trình). Độ dày dải = **số kết nối**, chưa phải lưu lượng byte.
+- **Hoạt động mạng › Ứng dụng** – ứng dụng nào đang dùng mạng, theo thời gian thực (như cột *Network* của Task Manager /
+  *Processes with Network Activity* của Resource Monitor): **Gửi / Nhận** mỗi giây (Kbps / Mbps), biểu đồ **60 giây**,
+  **Đã gửi / Đã nhận** từ lúc đo, số kết nối, nơi trao đổi nhiều nhất. Chọn một ứng dụng: chi tiết, các kết nối của nó và
+  **gợi ý cách giảm** với ứng dụng hay ngốn băng thông (OneDrive / Google Drive / Dropbox đang đồng bộ, Windows Update /
+  Delivery Optimization, Steam, torrent, họp video…). Chuột phải: *Mở vị trí tệp* · *Chặn ra mạng (tường lửa)…* / *Bỏ chặn*
+  (Windows – quy tắc "tNetKit - block …", hỏi lại và hiện lệnh như mọi thao tác thay đổi) · *Kết thúc tiến trình…*.
+  Cách đo – **không bắt gói tin, không cài driver**: Windows dùng ETW (nguồn sự kiện mạng Microsoft-Windows-Kernel-Network, cùng
+  nguồn với Resource Monitor) nên **cần quyền quản trị** – chưa có thì trang hiện nút **Chạy quyền quản trị**; Linux dùng
+  `ss -tinp` (bộ đếm byte từng kết nối TCP – chạy bằng root mới thấy mọi tiến trình, UDP không đo được); macOS dùng `nettop`.
+  Tổng quan & chẩn đoán có dòng *Đang dùng mạng: …* (3 ứng dụng dùng nhiều nhất) – bấm để mở trang này.
+- **Hoạt động mạng › Kết nối** – chương trình nào đang kết nối đi đâu (TCP / UDP, IPv4 và IPv6): sơ đồ dải (7 chương trình →
+  7 đích nhiều nhất, còn lại gộp *Khác*) và bảng kết nối (giao thức, địa chỉ, trạng thái, tiến trình, **đã gửi / nhận** khi
+  trang Ứng dụng đang đo). Độ dày dải = **số kết nối**; băng thông từng ứng dụng xem ở trang Ứng dụng.
+- **Hoạt động mạng › Cổng đang nghe** – chương trình đang chờ máy khác kết nối tới (như *Listening Ports* của Resource Monitor):
+  địa chỉ nghe & **phạm vi** (*Mọi card mạng* 0.0.0.0 / :: · *Chỉ máy này* 127.0.0.1 · một card), tiến trình, dịch vụ quen,
+  **tường lửa** (Windows – ước tính theo quy tắc Inbound đang bật: *Cho phép* · *Chặn (quy tắc)* · *Chặn (mặc định)* ·
+  *Tường lửa đang tắt*) và **đánh giá** (quản trị từ xa như RDP / VNC / SSH chỉ nên mở trong LAN / VPN; giao thức cũ không mã hoá
+  như Telnet / FTP nên tắt). Ô *Ẩn cổng UDP tạm thời* bỏ các cổng số lớn trình duyệt mở để nhận trả lời. Khác thẻ **Bảo mật**
+  (kiểm tra máy khác qua mạng) – đây là nhìn từ bên trong máy này.
+- **Hoạt động mạng › Mức dùng dữ liệu** (PRO) – mỗi ứng dụng đã dùng bao nhiêu dữ liệu: *Hôm nay* · *7 ngày* · *30 ngày* ·
+  *Tháng này* · *Tháng trước*, lọc theo mạng (card), biểu đồ theo ngày, bảng theo ứng dụng, **Xuất CSV**. tNetKit tự ghi khi app
+  (hoặc biểu tượng ở khay) đang chạy – sổ `netusage/YYYY-MM.tsv` (ngày · ứng dụng · mạng · byte gửi · byte nhận; chỉ tên và số byte,
+  giữ 13 tháng). Bật / tắt và **cảnh báo** (ứng dụng dùng quá *N* Mbps liên tục *M* phút · ứng dụng lần đầu ra mạng – lần chạy đầu chỉ
+  ghi nhận, không báo) ở **Cài đặt › Cảnh báo & lịch quét › Hoạt động mạng của máy này**. Agent máy trạm (mục 20) cũng báo
+  10 ứng dụng dùng mạng nhiều nhất kể từ lần báo trước (chỉ tên + số byte, không có địa chỉ đích; `TNK_NO_NETAPPS=1` tắt).
 - **Chia sẻ** – thư mục chia sẻ của máy và quyền (cảnh báo *Everyone – Full*), ổ mạng đã ánh xạ, SMBv1 / ký số / mã hóa SMB,
-  khám phá mạng theo hồ sơ. Nút bật tìm thiết bị & chia sẻ, xem phiên SMB và tệp đang mở. **Mở bằng tFolderAudit** (nút hoặc
+  khám phá mạng theo hồ sơ. Nút bật tìm thiết bị & chia sẻ, **Ai đang mở tệp chia sẻ?** mở tFolderAudit › Ổ đĩa & chia sẻ
+  (phiên kết nối và tệp đang mở – phần quản lý thư mục do tFolderAudit làm). **Mở bằng tFolderAudit** (nút hoặc
   chuột phải): quét chia sẻ đang chọn ở thẻ Phân quyền / File lớn nhất (mục 20).
 - **Card mạng › Cấu hình IP** – hồ sơ IP: lưu nhiều cấu hình IP (công ty, nhà, thiết bị cần IP tĩnh) rồi áp dụng nhanh, cũng có tự hoàn tác.
 - **Card mạng › Driver** – phiên bản driver card mạng, lỗi thiết bị, link trang hãng; **Tìm trên Windows Update**, **Cài bản đã chọn**,
@@ -536,7 +566,9 @@ tài khoản quản trị miền để đọc từ xa.
 
 **Agent gửi gì:** tên máy, miền / nhóm, người đang đăng nhập, hãng / model / số sê-ri, CPU, RAM, BIOS, hệ điều hành & bản dựng,
 ổ đĩa (dung lượng, còn trống), card mạng (IP, MAC), phần mềm đã cài (tên, phiên bản, hãng), bản vá đã cài, diệt virus, tường lửa,
-BitLocker, UAC, Remote Desktop, SMBv1, chờ khởi động lại, nhóm quản trị máy, tài khoản cục bộ, thư mục chia sẻ.
+BitLocker, UAC, Remote Desktop, SMBv1, chờ khởi động lại, nhóm quản trị máy, tài khoản cục bộ, thư mục chia sẻ, **sức khoẻ ổ cứng
+(S.M.A.R.T.)** – chỉ đọc, cùng cách đánh giá với tFolderAudit › Sức khoẻ ổ cứng (Windows: agent chạy dịch vụ nên đọc được;
+Linux: cần gói smartmontools, chạy root).
 Agent **không** thu phím gõ, ảnh màn hình, nội dung tệp, lịch sử duyệt web hay mật khẩu. **Thông báo cho nhân viên** trước khi
 triển khai (Nghị định 13/2023/NĐ-CP, GDPR) – xem trước đúng nội dung sẽ gửi: `tNetKit-cli --inv-collect`.
 
@@ -589,7 +621,7 @@ biến `TNK_TFA`; không thấy thì mời tải hoặc chọn tệp (ghi nhớ)
 
 **Tình trạng & cảnh báo** (Cài đặt… › Cảnh báo, gửi qua kênh ở mục 14): ổ đĩa trống dưới N% (nghiêm trọng khi dưới 5%), lâu không
 cập nhật bản vá (N ngày), chờ khởi động lại, diệt virus tắt / mẫu cũ, tường lửa tắt, UAC tắt, SMBv1 bật, máy xách tay chưa BitLocker,
-**mất liên lạc** (không gửi quá N giờ). **Thay đổi** giữa hai lần gửi được ghi `endpoints/changes.jsonl`: thêm / bớt quản trị viên
+**ổ cứng Cần chú ý / Nguy hiểm** (S.M.A.R.T.), **mất liên lạc** (không gửi quá N giờ). **Thay đổi** giữa hai lần gửi được ghi `endpoints/changes.jsonl`: thêm / bớt quản trị viên
 (thêm quản trị viên = nghiêm trọng), đổi RAM / CPU / model / số sê-ri, đổi hệ điều hành, cài / gỡ phần mềm (chỉ báo khi bật
 *Báo cả khi cài / gỡ phần mềm*), máy mới đăng ký.
 
@@ -606,7 +638,7 @@ trung tâm**. Máy nhận chi nhánh xử lý & cảnh báo tại chỗ rồi ch
 tNetKit dùng chung hệ bản quyền tKit với tFolderAudit, tVideoAuto. **Lần chạy đầu tự dùng thử Pro 30 ngày** – không cần đăng ký.
 Hết dùng thử, các tính năng PRO khoá lại, phần miễn phí vẫn dùng bình thường, dữ liệu không mất.
 
-**Luôn miễn phí:** quét mạng, kho thiết bị, sơ đồ mạng, mọi công cụ chẩn đoán, Tra MAC, Máy này, kiểm tra an toàn, nhật ký thiết bị,
+**Luôn miễn phí:** quét mạng, kho thiết bị, sơ đồ mạng, mọi công cụ chẩn đoán, Tra MAC, Máy này, kiểm tra bảo mật, nhật ký thiết bị,
 lịch sử & so sánh, báo cáo, MCP cho trợ lý AI, bảng điều khiển web xem trên chính máy này (127.0.0.1), máy nhận kiểm kê tới 10 máy
 trạm, giám sát kết nối tới 5 mục, bộ cài agent (MSI / GPO).
 
@@ -616,7 +648,7 @@ trạm, giám sát kết nối tới 5 mục, bộ cài agent (MSI / GPO).
 |---|---|
 | Gửi cảnh báo Telegram / email / webhook | Cảnh báo vẫn ghi `alerts.log` và hiện trong app, chỉ không gửi ra ngoài |
 | Quét định kỳ tự động (trong app, `--agent --target`) | Quét tay; `--agent` vẫn chạy giám sát, nhận nhật ký, máy nhận |
-| Giám sát kết nối trên 5 mục | Chỉ kiểm tra 5 mục đầu; không thêm mục mới |
+| Uptime trên 5 mục | Chỉ kiểm tra 5 mục đầu; không thêm mục mới |
 | Máy nhận kiểm kê trên 10 máy trạm | Máy đã có vẫn cập nhật; máy mới bị từ chối (agent báo *cần kích hoạt Pro trên máy nhận*) |
 | Nhiều chi nhánh (chuyển tiếp lên máy nhận trung tâm) | Không chuyển tiếp; báo cáo vẫn lưu ở chi nhánh |
 | Bảng điều khiển web cho máy khác trong mạng (`--serve --bind`) | Chỉ xem trên chính máy này |
@@ -628,6 +660,7 @@ trạm, giám sát kết nối tới 5 mục, bộ cài agent (MSI / GPO).
 | Theo dõi hạn dùng trên 10 mục (mục 28) | Theo dõi 10 mục đầu; không thêm mục mới |
 | Lưu lượng nhiều thiết bị gửi + lưu tổng hợp từng giờ (mục 31) | Nhận từ 1 thiết bị gửi, xem trực tiếp |
 | Sao lưu cấu hình trên 3 thiết bị (mục 33) | Thiết bị đã có vẫn nhận bản mới; thiết bị thứ 4 bị từ chối |
+| Mức dùng dữ liệu theo ứng dụng (lịch sử) & cảnh báo hoạt động mạng (mục 18, `--net-usage`, `--net-apps --record`) | Xem băng thông theo ứng dụng thời gian thực; không ghi sổ, không cảnh báo |
 
 **Kích hoạt:** **Giới thiệu › Kích hoạt Pro** (hoặc Cài đặt › Bản quyền & cập nhật › Kích hoạt Pro…; **Mua bản quyền** mở trang gói & giá):
 
@@ -798,7 +831,7 @@ Dòng lệnh: `--expiry [--check] [--json] [--warn 30] [--ics f.ics] [--alert]` 
 
 ## 29. Máy in & UPS
 
-**Thẻ Kho thiết bị › Máy in & UPS** đọc tình trạng qua **SNMP chỉ đọc** (community bạn nhập – không đoán, không ghi gì vào thiết bị):
+**Thẻ Giám sát › Máy in & UPS** đọc tình trạng qua **SNMP chỉ đọc** (community bạn nhập – không đoán, không ghi gì vào thiết bị):
 
 - **Máy in** (Printer MIB, RFC 3805): mức mực / trống / hộp mực thải (thanh %), số trang, lỗi đang có (hết giấy, kẹt giấy, mở nắp…).
 - **UPS** (UPS-MIB, RFC 1628; UPS APC đọc thêm PowerNet-MIB): đang chạy điện lưới / **pin** / bypass, % pin, **phút còn lại**,
@@ -811,9 +844,9 @@ cảnh báo.
 Dòng lệnh: `--device-health [<ip>] [--community x] [--kind printer|ups] [--add] [--del] [--json] [--alert]` – mã thoát 6 khi có lỗi /
 cảnh báo, 2 khi không đọc được (sai community, SNMP tắt).
 
-## 30. DHCP & điểm phát lạ
+## 30. DHCP & AP lạ
 
-**Thẻ An toàn › DHCP & điểm phát lạ** kiểm tra **thụ động** (không gửi gói lạ, không cần quyền quản trị):
+**Thẻ Bảo mật › DHCP & AP lạ** kiểm tra **thụ động** (không gửi gói lạ, không cần quyền quản trị):
 
 - **Máy chủ DHCP lạ** (rogue DHCP) – so máy chủ DHCP đã cấp IP cho máy này với danh sách đã duyệt. Thường do router Wi-Fi cắm nhầm
   cổng LAN, máy ảo bật NAT… làm máy khác nhận sai IP / gateway.
