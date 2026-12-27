@@ -251,6 +251,17 @@ range**:
   command-line arguments, never read each other's data, and send nothing out.
   Other apps open tNetKit with `tNetKit --page <page>` – e.g. tFolderAudit uses `--page shares --for tfa` (Network scan tab, latest
   results, shared folders expanded → right-click › Open in tFolderAudit).
+- **Browser – tKit tinsoftware extension** (bottom of the Linked apps page): **CONNECT BROWSERS** registers tNetKit with Chrome, Edge,
+  Chromium, Brave, Cốc Cốc and Firefox found on this computer (current account only, no admin rights) so the **tKit tinsoftware** extension can
+  use tNetKit: right-click an IP / MAC / domain on a web page › **Ping · Port scan · MAC lookup · WHOIS · DNS lookup · Look up in inventory**;
+  results show in a small extension window with **Open in tNetKit**. The extension talks to tNetKit through the browser's Native Messaging –
+  **no network port is opened** and your browsing history is not read; port scans still follow the **authorised scan scope** and are written to
+  `audit.log`. **Disconnect** removes the registration.
+  In the extension popup, the tNetKit panel has **This computer's network** (local ranges, IP, gateway, adapters) and **Scan this computer's
+  network** (table of IP · name · MAC · vendor · type · open ports). The **web app** tnetkit.tinsoftware.net (tool *Local network (via app)*)
+  can also ask tNetKit on this computer to show the network, scan the LAN and ping – the first time the extension asks **ALLOW / DENY**
+  (revoke in the extension Options). Scans from the browser cover **private ranges only** (even if Settings allow public addresses), at most /22
+  (1024 addresses), and are written to `audit.log`; they are **not** saved to History, the inventory or alerts; results stay in the browser.
 - **License & updates** (last page, same as tFolderAudit): Pro status, **Activate Pro…**, **Buy a license** (see section 21);
   auto-update, **Check for updates**, **Clean up old versions**, proxy, current version.
 
