@@ -246,6 +246,16 @@ Nút **Mở kết quả** đưa lần quét đó về thẻ Quét mạng; **Báo
   → thư mục bên cạnh → chỗ cài quen thuộc. Chỉ gọi app kia bằng tham số, không đọc dữ liệu của nhau, không gửi gì ra ngoài.
   App khác gọi sang tNetKit bằng `tNetKit --page <trang>` – VD tFolderAudit mở `--page shares --for tfa` (thẻ Quét mạng, kết quả
   gần nhất, mở sẵn các thư mục chia sẻ → chuột phải › Mở bằng tFolderAudit).
+- **Trình duyệt – extension tKit tinsoftware** (cuối trang Ứng dụng liên kết): **KẾT NỐI TRÌNH DUYỆT** đăng ký tNetKit cho Chrome, Edge,
+  Chromium, Brave, Cốc Cốc, Firefox có trên máy (chỉ tài khoản đang dùng, không cần quyền quản trị) để extension **tKit tinsoftware** gọi được
+  tNetKit: chuột phải lên IP / MAC / tên miền trên trang web › **Ping · Quét cổng · Tra MAC · WHOIS · Tra DNS · Tra trong Kho thiết bị**,
+  kết quả hiện trong cửa sổ nhỏ của extension, nút **Mở trong tNetKit**. Extension nói chuyện với tNetKit qua Native Messaging của trình duyệt –
+  **không mở cổng mạng**, không đọc lịch sử duyệt web; quét cổng vẫn theo **Phạm vi được phép quét** và ghi `audit.log`. **Gỡ kết nối** xoá đăng ký.
+  Trong popup của extension, khung tNetKit có nút **Mạng của máy này** (dải nội bộ, IP, gateway, card) và **Quét mạng của máy này** (bảng IP ·
+  tên · MAC · nhà sản xuất · loại · cổng mở). **Bản web** tnetkit.tinsoftware.net (công cụ *Mạng nội bộ (qua app)*) cũng nhờ được tNetKit trên máy
+  xem mạng, quét LAN, ping – lần đầu extension hỏi **CHO PHÉP / TỪ CHỐI** (thu hồi ở Tuỳ chọn của extension). Quét từ trình duyệt **chỉ dải
+  nội bộ** (kể cả khi Cài đặt cho phép quét địa chỉ công cộng), tối đa /22 (1024 địa chỉ), ghi `audit.log`; **không** ghi Lịch sử, Kho thiết bị
+  hay cảnh báo; kết quả chỉ hiện trong trình duyệt.
 - **Bản quyền & cập nhật** (trang cuối, giống tFolderAudit): trạng thái Pro, **Kích hoạt Pro…**, **Mua bản quyền**
   (xem mục 21); tự cập nhật, **Kiểm tra bản mới**, **Dọn dẹp bản cũ**, proxy, phiên bản đang dùng.
 
